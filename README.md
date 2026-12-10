@@ -4,6 +4,8 @@ BLKSLATE copies camera cards to your drives, checks every copy against the card,
 
 **[Download the latest version](https://github.com/blkbrdco/blkslate-releases/releases/latest)**: open the release and click the `.dmg` file.
 
+Website: https://blkbrdco.github.io/blkslate-releases/
+
 This is a beta. Use it alongside your normal offload tool, not instead of it, and never as the only copy of a card.
 
 ## Install
