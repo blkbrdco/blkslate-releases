@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLKSLATE: offload and verify camera cards on a Mac</title>
+<meta name="description" content="BLKSLATE copies your camera cards to every drive you pick, reads each copy back against the card, and tells you plainly when a card is safe to format. Beta for Apple silicon Macs.">
+<meta property="og:title" content="BLKSLATE: know when a card is safe to format">
+<meta property="og:description" content="Card offload and verification for macOS. Copies to every drive, reads every copy back, one plain answer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blkbrdco.github.io/blkslate-releases/">
+<meta property="og:image" content="https://blkbrdco.github.io/blkslate-releases/icon-512.png">
+<meta name="theme-color" content="#101012">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#101012}
+a{color:#F1F2F4}a:hover{color:#ffffff}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:72px}
+</style>
+<style>
+@media (max-width: 640px){
+  h1{font-size:42px !important}
+  h2{font-size:30px !important}
+  #features > div, #how > div, #download > div{padding-top:64px !important;padding-bottom:64px !important}
+  #top{padding-top:56px !important}
+  nav{padding:12px 20px !important;gap:14px !important}
+  nav > div:last-child > a:not(:last-child){display:none}
+  nav > div:last-child{gap:16px !important}
+}
+</style>
+</head>
+<body>
+<div style="background: #101012; color: #F1F2F4; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(16,16,18,0.92); border-bottom: 1px solid #23252A; backdrop-filter: blur(8px)">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F1F2F4">
+<svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lg"><polygon points="0,0 84,0 100,16 100,100 0,100"></polygon></clipPath></defs><g clip-path="url(#lg)" fill="#F1F2F4"><polygon points="-88,0 -74,0 26,100 12,100"></polygon><polygon points="-60,0 -46,0 54,100 40,100"></polygon><polygon points="-32,0 -18,0 82,100 68,100"></polygon><polygon points="-4,0 10,0 110,100 96,100"></polygon><polygon points="24,0 38,0 138,100 124,100"></polygon><polygon points="52,0 66,0 166,100 152,100"></polygon></g><polygon points="88,0 100,0 100,12" fill="#D93A30"></polygon></svg>
+<span style="font-weight: 600; font-size: 17px; letter-spacing: 0.02em">BLKSLATE</span>
+</a>
+<span style="font-size: 12px; font-weight: 500; color: #C9CCD1; border: 1px solid #34363C; border-radius: 999px; padding: 2px 10px">Beta</span>
+<div style="flex: 1 1 auto"></div>
+<div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; font-size: 15px">
+<a href="#features" style="color: #C9CCD1; text-decoration: none">Features</a>
+<a href="#how" style="color: #C9CCD1; text-decoration: none">How it works</a>
+<a href="#download" style="color: #C9CCD1; text-decoration: none">Install</a>
+<a href="https://github.com/blkbrdco/blkslate-releases/releases/latest" style="background: #D93A30; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 8px; min-height: 22px">Download</a>
+</div>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 20px; font-size: 14px; font-weight: 500; color: #A3A7AF">Card offload and verification for macOS</p>
+<h1 style="margin: 0; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Know when a card is safe to format.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; color: #C9CCD1; max-width: 520px">BLKSLATE copies your camera cards to every drive you pick, reads each copy back against the card, and gives you one plain answer when it's done.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px">
+<a href="https://github.com/blkbrdco/blkslate-releases/releases/latest" style="background: #D93A30; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 24px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="M6 10l6 6 6-6"></path><path d="M4 20h16"></path></svg>
+Download the beta</a>
+<a href="#how" style="color: #F1F2F4; text-decoration: none; font-weight: 500; font-size: 16px; padding: 14px 22px; border-radius: 10px; border: 1px solid #34363C">See how it works</a>
+</div>
+<p style="margin: 20px 0 0; font-size: 14px; color: #A3A7AF">For Macs with Apple silicon (M1 or newer), macOS 12 or later.</p>
+</div>
+
+<div style="flex: 1 1 520px; min-width: 0">
+<div role="img" aria-label="The BLKSLATE window: card A001 copying to two drives, card B002 safe to format" style="background: #17181B; border: 1px solid #2A2C31; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5)">
+<div style="display: flex; align-items: center; gap: 18px; padding: 12px 16px; border-bottom: 1px solid #2A2C31; font-size: 13px">
+<div style="display: flex; gap: 7px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #3A3C42"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #3A3C42"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #3A3C42"></span></div>
+<span style="font-weight: 600; color: #F1F2F4; border-bottom: 2px solid #D93A30; padding-bottom: 3px">Offload</span>
+<span style="color: #A3A7AF">Cards</span><span style="color: #A3A7AF">Verify</span><span style="color: #A3A7AF">History</span>
+</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #1C1D21; border: 1px solid #2A2C31; border-radius: 10px; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<span style="font-weight: 500; letter-spacing: 0.02em">A001</span>
+<span style="font-size: 13px; color: #F2B544">Verifying · 2 drives</span>
+</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: 110px minmax(0, 1fr) 70px; gap: 10px 12px; align-items: center; font-size: 13px">
+<span style="color: #C9CCD1">RAID_MAIN</span>
+<div style="height: 6px; border-radius: 3px; background: #2A2C31"><div style="width: 100%; height: 6px; border-radius: 3px; background: #5BD38A"></div></div>
+<span style="color: #5BD38A; text-align: right">Verified</span>
+<span style="color: #C9CCD1">SHUTTLE_01</span>
+<div style="height: 6px; border-radius: 3px; background: #2A2C31"><div style="width: 72%; height: 6px; border-radius: 3px; background: #F2B544"></div></div>
+<span style="color: #F2B544; text-align: right">Checking</span>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #A3A7AF">Do not format yet. 1 of 2 copies verified.</p>
+</div>
+<div style="background: #1C1D21; border: 1px solid #2A2C31; border-radius: 10px; padding: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5BD38A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg>
+<div style="flex: 1 1 200px; min-width: 0">
+<div style="font-weight: 500; letter-spacing: 0.02em">B002</div>
+<div style="font-size: 13px; color: #5BD38A">Safe to format · 2 of 2 copies verified</div>
+</div>
+<span style="font-size: 13px; color: #C9CCD1; border: 1px solid #34363C; border-radius: 6px; padding: 5px 10px">Report</span>
+</div>
+<div style="background: #1C1D21; border: 1px solid #2A2C31; border-radius: 10px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A3A7AF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<div style="flex: 1 1 auto">
+<div style="font-weight: 500; letter-spacing: 0.02em">C001</div>
+<div style="font-size: 13px; color: #A3A7AF">Queued</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features" style="border-top: 1px solid #23252A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; max-width: 640px">Built for the end of a shoot day, when you're tired and the cards have to be right.</h2>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+
+<div style="background: #17181B; border: 1px solid #2A2C31; border-radius: 12px; padding: 28px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D93A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"></rect><path d="M14 7h7M14 12h7M14 17h7"></path></svg>
+<h3 style="margin: 16px 0 8px; font-size: 19px; font-weight: 600">Every drive in one pass</h3>
+<p style="margin: 0; color: #C9CCD1">Read the card once and write it to your RAID, a shuttle drive and a laptop at the same time. Queue as many cards as you have readers.</p>
+</div>
+
+<div style="background: #17181B; border: 1px solid #2A2C31; border-radius: 12px; padding: 28px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D93A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>
+<h3 style="margin: 16px 0 8px; font-size: 19px; font-weight: 600">Every copy read back</h3>
+<p style="margin: 0; color: #C9CCD1">Each copy is read back off the drive and its checksum compared with the card's: xxHash, MD5, SHA-1, SHA-256 or C4. A changed or short file is copied again.</p>
+</div>
+
+<div style="background: #17181B; border: 1px solid #2A2C31; border-radius: 12px; padding: 28px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D93A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.01"></path></svg>
+<h3 style="margin: 16px 0 8px; font-size: 19px; font-weight: 600">One plain answer</h3>
+<p style="margin: 0; color: #C9CCD1">Safe to format, Do not format yet, or Do not format, with the reason in a sentence. It only says safe when every copy you asked for is verified.</p>
+</div>
+
+<div style="background: #17181B; border: 1px solid #2A2C31; border-radius: 12px; padding: 28px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D93A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path><path d="M10 13h6M10 17h6"></path></svg>
+<h3 style="margin: 16px 0 8px; font-size: 19px; font-weight: 600">Reports and ASC MHL</h3>
+<p style="margin: 0; color: #C9CCD1">Every transfer leaves an ASC MHL manifest and a readable report next to the footage, so post and your client can check the same copies later.</p>
+</div>
+
+<div style="background: #17181B; border: 1px solid #2A2C31; border-radius: 12px; padding: 28px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D93A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"></rect><rect x="14" y="4" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+<h3 style="margin: 16px 0 8px; font-size: 19px; font-weight: 600">Every card at a glance</h3>
+<p style="margin: 0; color: #C9CCD1">The Cards board remembers each card it has seen, across sessions: what's copied, what's safe and what still needs a second drive.</p>
+</div>
+
+<div style="background: #17181B; border: 1px solid #2A2C31; border-radius: 12px; padding: 28px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D93A30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"></path><path d="M9 13l2 2 4-4"></path></svg>
+<h3 style="margin: 16px 0 8px; font-size: 19px; font-weight: 600">Mark for format (optional)</h3>
+<p style="margin: 0; color: #C9CCD1">Mark a verified card so the camera asks to format it the next time it goes in. Nothing is erased, and Undo puts the card back exactly as it was.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="how" style="border-top: 1px solid #23252A; background: #131416">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">How it works</h2>
+<ol style="margin: 44px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+<li style="border-top: 2px solid #D93A30; padding-top: 22px">
+<div style="font-size: 14px; color: #A3A7AF; font-weight: 500">1</div>
+<h3 style="margin: 6px 0 8px; font-size: 21px; font-weight: 600">Insert the card</h3>
+<p style="margin: 0; color: #C9CCD1">BLKSLATE sees it, names it and tells you if it's already backed up.</p>
+</li>
+<li style="border-top: 2px solid #34363C; padding-top: 22px">
+<div style="font-size: 14px; color: #A3A7AF; font-weight: 500">2</div>
+<h3 style="margin: 6px 0 8px; font-size: 21px; font-weight: 600">Pick your drives</h3>
+<p style="margin: 0; color: #C9CCD1">Choose the destinations and a folder preset once. Recent drives are one click away.</p>
+</li>
+<li style="border-top: 2px solid #34363C; padding-top: 22px">
+<div style="font-size: 14px; color: #A3A7AF; font-weight: 500">3</div>
+<h3 style="margin: 6px 0 8px; font-size: 21px; font-weight: 600">Wait for the answer</h3>
+<p style="margin: 0; color: #C9CCD1">It copies, reads every copy back and checks it. When the card turns green, it's safe to format.</p>
+</li>
+</ol>
+
+<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="border: 1px solid #2A2C31; border-radius: 12px; padding: 22px 24px; background: #17181B">
+<div style="font-weight: 600; color: #5BD38A; font-size: 18px">Safe to format</div>
+<p style="margin: 6px 0 0; color: #C9CCD1; font-size: 15px">Every file on the card is on every drive you asked for, and each copy was read back and matched.</p>
+</div>
+<div style="border: 1px solid #2A2C31; border-radius: 12px; padding: 22px 24px; background: #17181B">
+<div style="font-weight: 600; color: #F2B544; font-size: 18px">Do not format yet</div>
+<p style="margin: 6px 0 0; color: #C9CCD1; font-size: 15px">Copies are still being checked, or fewer drives are done than you asked for.</p>
+</div>
+<div style="border: 1px solid #2A2C31; border-radius: 12px; padding: 22px 24px; background: #17181B">
+<div style="font-weight: 600; color: #FF6F66; font-size: 18px">Do not format</div>
+<p style="margin: 6px 0 0; color: #C9CCD1; font-size: 15px">Something failed: a drive was pulled, a copy didn't match, or files are missing. It says which.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="download" style="border-top: 1px solid #23252A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Try the beta</h2>
+<p style="margin: 18px 0 0; color: #C9CCD1; font-size: 17px; max-width: 460px">BLKSLATE is signed by BLKBRD CO. and checked by Apple. Once it's installed, new versions show up inside the app.</p>
+<a href="https://github.com/blkbrdco/blkslate-releases/releases/latest" style="margin-top: 32px; background: #D93A30; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 24px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="M6 10l6 6 6-6"></path><path d="M4 20h16"></path></svg>
+Download for Mac</a>
+<p style="margin: 16px 0 0; font-size: 14px; color: #A3A7AF">Apple silicon (M1 or newer) · macOS 12 or later</p>
+<div style="margin-top: 32px; border: 1px solid #4A3A1E; background: #1D1A14; border-radius: 10px; padding: 16px 18px; max-width: 460px">
+<p style="margin: 0; font-size: 15px; color: #E9D7B0">This is a beta. Run it alongside the offload tool you use today, and never as the only copy of a card.</p>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h3 style="margin: 0 0 18px; font-size: 19px; font-weight: 600">Install</h3>
+<ol style="margin: 0; padding: 0 0 0 22px; color: #C9CCD1; display: flex; flex-direction: column; gap: 12px">
+<li>Click <strong style="color: #F1F2F4; font-weight: 600">Download for Mac</strong>. On the release page, click the <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #F1F2F4">.dmg</span> file under Assets.</li>
+<li>Open the file and drag <strong style="color: #F1F2F4; font-weight: 600">BLKSLATE</strong> into Applications.</li>
+<li>Open BLKSLATE. Your Mac asks once whether to open an app downloaded from the internet. Click <strong style="color: #F1F2F4; font-weight: 600">Open</strong>.</li>
+<li>The first time you insert a card, click <strong style="color: #F1F2F4; font-weight: 600">Allow</strong> so BLKSLATE can see removable drives.</li>
+</ol>
+<h3 style="margin: 40px 0 10px; font-size: 19px; font-weight: 600">Found something?</h3>
+<p style="margin: 0; color: #C9CCD1">Reply to whoever sent you this link: what you were doing, what you expected and what happened, with a screenshot if you can.</p>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #23252A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #A3A7AF">
+<span>© 2026 BLKBRD CO. LLC</span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<a href="https://github.com/blkbrdco/blkslate-releases/releases" style="color: #A3A7AF">All releases</a>
+<a href="https://blkbrdco.com" style="color: #A3A7AF">blkbrdco.com</a>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
